@@ -1,0 +1,301 @@
+# Quality-scale tracking for the Pecron Local custom component
+# (self-assessed tier: gold).
+# Every rule below is done or exempt. The pytest suite runs under the Home
+# Assistant test harness and gates
+# 100 % line coverage of every integration module
+# (`pytest tests --cov=custom_components.pecron_local --cov-report=term-missing
+# --cov-fail-under=100`); branch coverage is deliberately not enforced.
+# This file is not a formal quality-scale grade.
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: No service actions are registered.
+  appropriate-polling:
+    status: done
+    comment: >
+      Poll integration: the coordinator polls the device (cmd 17) at the
+      configured interval — 30 s by default, 10 s to 3600 s through the
+      poll-interval option (DEFAULT_POLL_INTERVAL / MIN_POLL_INTERVAL in
+      const.py). While a keep-alive Bluetooth session is up the device also
+      pushes datapoint changes, so the poll interval is a safety net.
+  brands:
+    status: done
+    comment: >
+      The integration ships a local ``brand/icon.png`` (256x256), which
+      Home Assistant 2026.3+ serves through the local brands proxy and the
+      HACS action's brands check accepts from the repository tree.
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency:
+    status: done
+    comment: >
+      No pip ``requirements``: ``bleak``, ``aiohttp`` and ``cryptography``
+      are Home Assistant dependencies, so there is nothing extra for
+      the user to trust or install.
+  docs-actions:
+    status: exempt
+    comment: No service actions are registered.
+  docs-conditions:
+    status: exempt
+    comment: No conditions are provided.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: No triggers are provided.
+  entity-event-setup:
+    status: done
+    comment: >
+      Entities are ``CoordinatorEntity`` subclasses (entity.py), so state
+      updates arrive through the coordinator listener registered by the
+      base class; the external-battery source-entity listener is registered
+      with ``entry.async_on_unload``, so no listener survives unload.
+  entity-unique-id: done
+  has-entity-name:
+    status: done
+    comment: >
+      Every entity sets ``_attr_has_entity_name = True`` and a
+      ``translation_key``, so names come from strings.json. For top-level
+      entities the translation key equals its canonical key; the per-pack
+      entities share ``pack_<field>`` across the four pack indexes and stay
+      unique through their ``pack_<n>_<field>`` unique ids.
+  runtime-data:
+    status: done
+    comment: >
+      ``entry.runtime_data`` carries a typed ``PecronCoordinator``
+      (PecronConfigEntry); it is assigned only after
+      ``async_config_entry_first_refresh`` succeeds and detached by the
+      failure path, so a retried setup never sees stale runtime data.
+  test-before-configure:
+    status: done
+    comment: >
+      The config flow probes the connection before creating the entry: TCP
+      entries run a handshake/login against the address, Bluetooth entries
+      are validated from the parsed advertisement (product/device key) and
+      the auth key is verified against the device before the entry is
+      stored. LAN-scan candidates are fingerprinted (0x7032 IV reply)
+      before they are offered.
+  test-before-setup:
+    status: done
+    comment: >
+      The first coordinator refresh validates the device connection at
+      setup: a transient transport failure raises ``ConfigEntryNotReady``
+      (HA retries), a rejected auth key raises ``ConfigEntryAuthFailed``
+      (HA starts the reauth flow), and permanently invalid configuration
+      (no host and no MAC) raises ``ConfigEntryError`` instead of retrying
+      forever. The failure path shuts the transports down and detaches
+      runtime data.
+  unique-config-entry:
+    status: done
+    comment: >
+      Entries are unique on the Bluetooth address or, for cloud/Bluetooth
+      setups, the advertised device key; Bluetooth discovery aborts when
+      the MAC is already configured, and reconfigure aborts with
+      ``wrong_device`` when the new MAC belongs to a different device.
+
+  # Silver
+  action-exceptions:
+    status: done
+    comment: >
+      Writes raise ``HomeAssistantError`` with translated messages
+      (``no_transport``, ``write_failed``, ``cloud_write_failed``,
+      ``invalid_option``) instead of leaking transport exceptions.
+  config-entry-unloading: done
+  docs-configuration-parameters:
+    status: done
+    comment: >
+      The README options table documents every option (poll interval,
+      preferred transport, keep-alive, write-session reuse, cloud-routed
+      enum writes, efficiency floor, external expansion battery and its
+      source entities) with defaults and effects, and the reconfigure flow
+      is documented too.
+  docs-installation-parameters:
+    status: done
+    comment: >
+      The README setup-options section documents every installation
+      parameter: the device IP address, the Bluetooth address, Bluetooth
+      discovery, the LAN scan, and both authentication paths (Pecron
+      account or manual base64 auth key with an optional model choice).
+  entity-unavailable: done
+  integration-owner:
+    status: done
+    comment: >
+      manifest.json declares ``codeowners`` and the ``issue_tracker`` URL.
+  log-when-unavailable:
+    status: done
+    comment: >
+      The base ``DataUpdateCoordinator`` logs the first failure at error
+      level and logs recovery once; this integration relies on that shared
+      implementation (no per-poll log spam).
+  parallel-updates: done
+  reauthentication-flow:
+    status: done
+    comment: >
+      ``async_step_reauth``/``async_step_reauth_confirm`` let the user
+      paste a fresh device auth key or sign in to the Pecron account again.
+      The coordinator raises ``ConfigEntryAuthFailed`` for a rejected
+      transport login (result 1/2) or cloud login, which starts the flow;
+      a successful reauth updates the entry data and reloads.
+  test-coverage:
+    status: done
+    comment: >
+      The pytest suite runs under the Home Assistant test harness
+      (pytest-homeassistant-custom-component) and gates 100 % line coverage
+      of every integration module
+      (`pytest tests --cov=custom_components.pecron_local --cov-report=term-missing
+      --cov-fail-under=100`). Branch coverage is deliberately not enforced:
+      the maintainer gate is 100 % of line statements.
+
+  # Gold
+  devices: done
+  diagnostics:
+    status: done
+    comment: >
+      The diagnostics download redacts the auth key, device key, email and
+      password, and degrades gracefully (``loaded: false``) when the entry
+      has no runtime data.
+  discovery: done
+  discovery-update-info:
+    status: exempt
+    comment: >
+      Bluetooth discovery yields a stable MAC; there is no changing
+      network info (e.g. IP address) to update from discovery.
+  docs-data-update:
+    status: done
+    comment: >
+      Polls the device (cmd 17) with a configurable interval; while the
+      Bluetooth session is up the device also pushes datapoint changes
+      (cmd 28773) which update entities immediately — documented in the
+      README "Realtime updates" section.
+  docs-examples: done
+  docs-known-limitations:
+    status: done
+    comment: >
+      The README limitations section covers the enum write wire format
+      (type-2 protocol parity, local read-back verification,
+      the cloud enum route as an option), cloud-TSL vs manual auth-key
+      setups, the push value encoding, and the missing
+      energy-dashboard sensors.
+  docs-supported-devices:
+    status: done
+    comment: >
+      The README lists the validated E1000LFP (product key ``p11vxg``) and
+      the other protocol-compatible models, with the E1000-specific data
+      point IDs and quirks.
+  docs-supported-functions:
+    status: done
+    comment: >
+      The README entities section is a per-entity table covering every
+      sensor, diagnostic sensor, binary sensor, switch and select the
+      platforms create, including the model-hidden and disabled-by-default
+      entities.
+  docs-troubleshooting: done
+  docs-use-cases:
+    status: done
+    comment: >
+      The README use-cases section walks through backup/UPS, peak shaving
+      and solar self-consumption with automation examples.
+  dynamic-devices:
+    status: exempt
+    comment: >
+      Single-device integration: one config entry owns one power station,
+      so there is no device discovery/removal lifecycle at runtime. The
+      per-pack entities are created at platform setup from the then
+      available sample (sensor.py async_setup_entry); if a later sample
+      reports more packs, the coordinator schedules an entry reload so they
+      appear (coordinator._async_detect_packs), and a model change that
+      alters the control set triggers the same reload mechanism. This is
+      entity-creation timing, not a dynamic device lifecycle.
+  entity-category:
+    status: done
+    comment: >
+      Link quality, signal strength, wasted power and the whole efficiency
+      family are EntityCategory.DIAGNOSTIC; the primary measurements and
+      controls are user-facing.
+  entity-device-class:
+    status: done
+    comment: >
+      Every measurable sensor carries a clientropriate device class
+      (battery, voltage, current, temperature, power, frequency, duration,
+      power factor, signal strength); enum sensors with a static option set
+      (device_status) use device class ``enum`` with translated options.
+      ``pack_status`` keeps ``device_class = None`` by design: its option
+      set is dynamic (the ``status_<n>`` fallback labels), which would
+      violate the ENUM option-list requirement.
+  entity-disabled-by-default:
+    status: done
+    comment: >
+      Disabled by default: the per-pack sensors (pack battery/voltage/
+      current/temperature/status, sensor.py PecronPackSensor) and the
+      expansion-pack connectivity binary sensor, because they are
+      diagnostic-grade per-battery detail. Every other entity is enabled
+      by default.
+  entity-translations:
+    status: done
+    comment: >
+      All entity names and enum/select states are translated in
+      strings.json / translations/en.json with identical keys, including
+      the per-pack descriptions and the switch/select options.
+  exception-translations:
+    status: done
+    comment: >
+      The write-path exceptions use translation keys (``no_transport``,
+      ``write_failed``, ``cloud_write_failed``, ``invalid_option``) defined
+      in strings.json under ``exceptions``.
+  icon-translations:
+    status: done
+    comment: >
+      icons.json covers every entity key without a device-class default
+      icon (including link_quality and pack_status) plus the device_status
+      and pack_status state icons.
+  reconfiguration-flow:
+    status: done
+    comment: >
+      ``async_step_reconfigure`` prefills the current connection data,
+      requires at least one of IP/MAC, probes the new connection, keeps the
+      current auth key when left empty, persists the MAC as unique id and
+      replaces the device registry Bluetooth connection
+      (``async_sync_device_connections``, called by the flow after the
+      entry update; removing the MAC clears the registered connection).
+  repair-issues:
+    status: exempt
+    comment: >
+      No repair conditions are implemented: permanently invalid
+      configuration surfaces as ``ConfigEntryError`` in the UI, rejected
+      credentials start the reauth flow, and transient failures are retried
+      by the setup/update machinery. There is no recurring user-actionable
+      condition that a repair issue would improve.
+  stale-devices:
+    status: done
+    comment: >
+      Reconfiguring replaces the registry device's Bluetooth connection set
+      (async_sync_device_connections) instead of merging, and entity-registry
+      keys that are no longer published are dropped at platform setup
+      (async_remove_entities_for_keys): removed/renamed sensor keys, the
+      condition-dependent host_battery, signal_strength and per-pack keys,
+      and the switch/select/sensor keys a newly detected model no longer
+      provides (model-change reload). Manual device removal through
+      async_remove_config_entry_device is supported.
+
+  # Platinum
+  async-dependency:
+    status: done
+    comment: Fully asyncio transports (asyncio TCP, bleak).
+  inject-websession:
+    status: done
+    comment: >
+      The cloud REST calls use ``async_get_clientsession(hass)``; no
+      session is created by the integration.
+  strict-typing:
+    status: exempt
+    comment: >
+      Strict typing is not claimed: mypy runs in a permissive-but-useful
+      mode (annotation errors are caught, the strict family — e.g.
+      disallow_untyped_defs — is off) and several config-flow/coordinator
+      callback parameters remain untyped. The documented command
+      (``mypy custom_components/pecron_local tests``) passes cleanly today;
+      lifting the exemption means turning on the strict family and
+      annotating those callbacks.

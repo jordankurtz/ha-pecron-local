@@ -1,13 +1,33 @@
 {
   "domain": "pecron_local",
   "name": "Pecron Local",
-  "version": "0.2.0",
+  "version": "0.4.1",
   "config_flow": true,
-  "dependencies": [],
-  "requirements": [],
-  "bluetooth": [{"local_name": "QUEC_BLE"}],
+  "dependencies": [
+    "bluetooth",
+    "network"
+  ],
+  "bluetooth": [
+    {
+      "local_name": "QUEC_BLE*"
+    },
+    {
+      "manufacturer_id": 21841,
+      "manufacturer_data_start": [
+        69,
+        67
+      ]
+    }
+  ],
   "iot_class": "local_polling",
+  "integration_type": "device",
+  "loggers": [
+    "bleak",
+    "bleak_retry_connector"
+  ],
   "documentation": "https://github.com/jordankurtz/ha-pecron-local",
   "issue_tracker": "https://github.com/jordankurtz/ha-pecron-local/issues",
-  "codeowners": ["@jordankurtz"]
+  "codeowners": [
+    "@jordankurtz"
+  ]
 }

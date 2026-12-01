@@ -1,0 +1,4 @@
+# Lint and type-check tooling pins (installed into .venv).
+# Matches Home Assistant core's pins (pre-commit ruff rev / requirements_test mypy).
+ruff==0.16.6
+mypy==2.3.1

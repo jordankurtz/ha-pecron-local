@@ -1,0 +1,15 @@
+# Test harness pins (installed into a fresh .venv).
+pytest-homeassistant-custom-component==0.13.365
+pytest-cov==7.1.0
+
+# Home Assistant core dependencies that the test harness does not install,
+# but that are needed to import homeassistant.components.bluetooth (via the
+# usb component) on this platform.
+aiousbwatcher==1.1.2
+serialx==1.10.0
+
+# Imported directly by custom_components/pecron_local/protocol/crypto.py.
+# Home Assistant itself hard-pins this version, so it is normally already
+# present after installing the harness; listed explicitly so the test
+# environment is self-contained.
+cryptography==48.0.1

@@ -1,0 +1,6 @@
+# Standalone dependencies for the out-of-band provisioning tool
+# (tools/pecron_provision). Deliberately NOT the integration's Home
+# Assistant requirements: this tool must run on a machine without HA.
+bleak>=3.0
+aiohttp>=3.9
+cryptography>=41

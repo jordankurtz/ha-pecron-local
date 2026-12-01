@@ -1,0 +1,1175 @@
+{
+  "code": 200,
+  "msg": "",
+  "data": {
+    "profile": {
+      "tslVersion": "1.2.0",
+      "productKey": "p11vxg",
+      "version": "20250527191856406"
+    },
+    "properties": [
+      {
+        "specs": {
+          "unit": "%",
+          "min": "0",
+          "max": "100",
+          "multiple": "",
+          "step": "1"
+        },
+        "code": "battery_percentage",
+        "dataType": "INT",
+        "name": "battery power",
+        "subType": "R",
+        "id": 1,
+        "sort": 0,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": {
+          "unit": "min",
+          "min": "0",
+          "max": "65535",
+          "multiple": "",
+          "step": "1"
+        },
+        "code": "remain_time",
+        "dataType": "INT",
+        "name": "Discharging Time",
+        "subType": "R",
+        "id": 2,
+        "sort": 1,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": {
+          "unit": "min",
+          "min": "0",
+          "max": "65535",
+          "multiple": "",
+          "step": "1"
+        },
+        "code": "remain_charging_time",
+        "dataType": "INT",
+        "name": "Full Charging Time",
+        "subType": "R",
+        "id": 3,
+        "sort": 2,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": {
+          "unit": "W",
+          "min": "0",
+          "max": "65535",
+          "multiple": "",
+          "step": "1"
+        },
+        "code": "total_input_power",
+        "dataType": "INT",
+        "name": "Input",
+        "subType": "R",
+        "id": 4,
+        "sort": 3,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": {
+          "unit": "W",
+          "min": "0",
+          "max": "65535",
+          "multiple": "",
+          "step": "1"
+        },
+        "code": "total_output_power",
+        "dataType": "INT",
+        "name": "Output",
+        "subType": "R",
+        "id": 5,
+        "sort": 4,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "BOOL",
+            "name": "yes",
+            "value": "true"
+          },
+          {
+            "dataType": "BOOL",
+            "name": "no",
+            "value": "false"
+          }
+        ],
+        "code": "ups_status_hm",
+        "dataType": "BOOL",
+        "name": "UPS status",
+        "subType": "R",
+        "id": 27,
+        "sort": 5,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "BOOL",
+            "name": "yes",
+            "value": "true"
+          },
+          {
+            "dataType": "BOOL",
+            "name": "no",
+            "value": "false"
+          }
+        ],
+        "code": "add_bat_status_hm",
+        "dataType": "BOOL",
+        "name": "Power Pack Status",
+        "subType": "R",
+        "id": 39,
+        "sort": 6,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "BOOL",
+            "name": "open",
+            "value": "true"
+          },
+          {
+            "dataType": "BOOL",
+            "name": "close",
+            "value": "false"
+          }
+        ],
+        "code": "auto_light_flag_as",
+        "dataType": "BOOL",
+        "name": "No operation automatically reduce the brightness",
+        "subType": "RW",
+        "id": 43,
+        "sort": 7,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": {
+          "length": "2048"
+        },
+        "code": "device_manual",
+        "dataType": "TEXT",
+        "name": "Equipment manual",
+        "subType": "R",
+        "id": 52,
+        "sort": 8,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "ENUM",
+            "name": "OFF",
+            "value": "0"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "1Hour",
+            "value": "1"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "2Hour",
+            "value": "2"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "3Hour",
+            "value": "3"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "4Hour",
+            "value": "4"
+          }
+        ],
+        "code": "noastime_io",
+        "dataType": "ENUM",
+        "name": "No output auto-off time",
+        "subType": "RW",
+        "id": 34,
+        "sort": 9,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "ENUM",
+            "name": "Shut down",
+            "value": "0"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "charging",
+            "value": "1"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "DC discharge status",
+            "value": "2"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "AC discharge status",
+            "value": "3"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "standby mode",
+            "value": "4"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "protection status",
+            "value": "5"
+          }
+        ],
+        "code": "device_status_hm",
+        "dataType": "ENUM",
+        "name": "device status",
+        "subType": "R",
+        "id": 37,
+        "sort": 10,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "ENUM",
+            "name": "5%",
+            "value": "0"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "20%",
+            "value": "1"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "50%",
+            "value": "2"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "80%",
+            "value": "3"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "100%",
+            "value": "4"
+          }
+        ],
+        "code": "machine_screen_light_as",
+        "dataType": "ENUM",
+        "name": "Machine screen brightness",
+        "subType": "RW",
+        "id": 45,
+        "sort": 11,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "specs": {
+              "unit": "W",
+              "min": "0",
+              "max": "65535",
+              "multiple": "",
+              "step": "1"
+            },
+            "code": "dc_output_power",
+            "dataType": "INT",
+            "name": "DC output total power",
+            "id": 1
+          }
+        ],
+        "code": "dc_data_output_hm",
+        "dataType": "STRUCT",
+        "name": "DC",
+        "subType": "R",
+        "id": 30,
+        "sort": 12,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "specs": {
+              "unit": "Hz",
+              "min": "0",
+              "max": "65535",
+              "multiple": "",
+              "step": "0.1"
+            },
+            "code": "ac_output_hz",
+            "dataType": "FLOAT",
+            "name": "AC output frequency",
+            "id": 1
+          },
+          {
+            "specs": {
+              "unit": "V",
+              "min": "0",
+              "max": "65535",
+              "multiple": "",
+              "step": "0.1"
+            },
+            "code": "ac_output_voltage",
+            "dataType": "FLOAT",
+            "name": "AC output voltage",
+            "id": 2
+          },
+          {
+            "specs": {
+              "unit": "PF",
+              "min": "0",
+              "max": "65535",
+              "multiple": "",
+              "step": "0.1"
+            },
+            "code": "ac_output_pf",
+            "dataType": "FLOAT",
+            "name": "AC output capacitor",
+            "id": 3
+          },
+          {
+            "specs": {
+              "unit": "W",
+              "min": "0",
+              "max": "65535",
+              "multiple": "",
+              "step": "1"
+            },
+            "code": "ac_output_power",
+            "dataType": "INT",
+            "name": "AC output total power",
+            "id": 4
+          }
+        ],
+        "code": "ac_data_output_hm",
+        "dataType": "STRUCT",
+        "name": "AC",
+        "subType": "R",
+        "id": 31,
+        "sort": 13,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "specs": {
+              "unit": "%",
+              "min": "0",
+              "max": "100",
+              "multiple": "",
+              "step": "1"
+            },
+            "code": "host_packet_electric_percentage",
+            "dataType": "INT",
+            "name": "Host battery pack power",
+            "id": 1
+          },
+          {
+            "specs": {
+              "unit": "V",
+              "min": "0",
+              "max": "3000",
+              "multiple": "",
+              "step": "0.1"
+            },
+            "code": "host_packet_voltage",
+            "dataType": "FLOAT",
+            "name": "Host electrical package voltage",
+            "id": 2
+          },
+          {
+            "specs": {
+              "unit": "A",
+              "min": "-300",
+              "max": "300",
+              "multiple": "",
+              "step": "0.1"
+            },
+            "code": "host_packet_current",
+            "dataType": "FLOAT",
+            "name": "Host electrical package current",
+            "id": 3
+          },
+          {
+            "specs": {
+              "unit": "\u00b0C",
+              "min": "-100",
+              "max": "100",
+              "multiple": "",
+              "step": "1"
+            },
+            "code": "host_packet_temp",
+            "dataType": "INT",
+            "name": "Host electrical package temperature",
+            "id": 4
+          },
+          {
+            "specs": [
+              {
+                "dataType": "ENUM",
+                "name": "Cascade does not charge",
+                "value": "0"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Cascade charging",
+                "value": "1"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Balance without charging",
+                "value": "2"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Balanced charging",
+                "value": "3"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "The host has no external connection but is charging",
+                "value": "4"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "The host has no external connection and no charging",
+                "value": "5"
+              }
+            ],
+            "code": "host_packet_status",
+            "dataType": "ENUM",
+            "name": "Host electrical package status",
+            "id": 5
+          }
+        ],
+        "code": "host_packet_data_jdb",
+        "dataType": "STRUCT",
+        "name": "Host electrical package details",
+        "subType": "R",
+        "id": 35,
+        "sort": 14,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": {
+          "specs": [
+            {
+              "specs": {
+                "unit": "",
+                "min": "0",
+                "max": "10",
+                "multiple": "",
+                "step": "1"
+              },
+              "code": "charging_pack_num",
+              "dataType": "INT",
+              "name": "Power Pack ID ",
+              "id": 1
+            },
+            {
+              "specs": [
+                {
+                  "dataType": "ENUM",
+                  "name": "Cascaded Non-Charging",
+                  "value": "0"
+                },
+                {
+                  "dataType": "ENUM",
+                  "name": "Cascaded Charging",
+                  "value": "1"
+                },
+                {
+                  "dataType": "ENUM",
+                  "name": "Balanced Non-Charging",
+                  "value": "2"
+                },
+                {
+                  "dataType": "ENUM",
+                  "name": "Balanced Charging",
+                  "value": "3"
+                },
+                {
+                  "dataType": "ENUM",
+                  "name": "Disconnected",
+                  "value": "4"
+                }
+              ],
+              "code": "charging_pack_status",
+              "dataType": "ENUM",
+              "name": "Power Pack Status",
+              "id": 2
+            },
+            {
+              "specs": {
+                "unit": "V",
+                "min": "0",
+                "max": "300",
+                "multiple": "",
+                "step": "0.1"
+              },
+              "code": "charging_pack_voltage",
+              "dataType": "FLOAT",
+              "name": "Power Pack Voltage",
+              "id": 3
+            },
+            {
+              "specs": {
+                "unit": "A",
+                "min": "-300",
+                "max": "300",
+                "multiple": "",
+                "step": "0.1"
+              },
+              "code": "charging_pack_current",
+              "dataType": "FLOAT",
+              "name": "Power Pack Current",
+              "id": 4
+            },
+            {
+              "specs": {
+                "unit": "\u2103",
+                "min": "0",
+                "max": "100",
+                "multiple": "",
+                "step": "1"
+              },
+              "code": "charging_pack_temp",
+              "dataType": "INT",
+              "name": "Power Pack Temperature",
+              "id": 5
+            },
+            {
+              "specs": {
+                "unit": "%",
+                "min": "0",
+                "max": "100",
+                "multiple": "",
+                "step": "1"
+              },
+              "code": "charging_pack_battery",
+              "dataType": "INT",
+              "name": "Power Pack Battery Level",
+              "id": 6
+            }
+          ],
+          "size": "10",
+          "dataType": "STRUCT"
+        },
+        "code": "charging_pack_data_jdb",
+        "dataType": "ARRAY",
+        "name": "Power Pack Information",
+        "subType": "R",
+        "id": 36,
+        "sort": 15,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "specs": {
+              "unit": "W",
+              "min": "0",
+              "max": "65535",
+              "multiple": "",
+              "step": "1"
+            },
+            "code": "dc_input_power",
+            "dataType": "INT",
+            "name": "DC input total power",
+            "id": 1
+          }
+        ],
+        "code": "dc_data_input_hm",
+        "dataType": "STRUCT",
+        "name": "DC",
+        "subType": "R",
+        "id": 28,
+        "sort": 16,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "specs": {
+              "unit": "W",
+              "min": "0",
+              "max": "65535",
+              "multiple": "",
+              "step": "1"
+            },
+            "code": "ac_power",
+            "dataType": "INT",
+            "name": "AC input total power",
+            "id": 1
+          }
+        ],
+        "code": "ac_data_input_hm",
+        "dataType": "STRUCT",
+        "name": "AC",
+        "subType": "R",
+        "id": 29,
+        "sort": 17,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "BOOL",
+            "name": "open",
+            "value": "true"
+          },
+          {
+            "dataType": "BOOL",
+            "name": "close",
+            "value": "false"
+          }
+        ],
+        "code": "dc_switch_hm",
+        "dataType": "BOOL",
+        "name": "DC switch",
+        "subType": "RW",
+        "id": 38,
+        "sort": 19,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "BOOL",
+            "name": "open",
+            "value": "true"
+          },
+          {
+            "dataType": "BOOL",
+            "name": "close",
+            "value": "false"
+          }
+        ],
+        "code": "ac_switch_hm",
+        "dataType": "BOOL",
+        "name": "AC switch",
+        "subType": "RW",
+        "id": 40,
+        "sort": 20,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "ENUM",
+            "name": "Non-high-frequency reporting",
+            "value": "0"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "LAN high-frequency reporting",
+            "value": "1"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "WIFI high-frequency reporting",
+            "value": "2"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "LAN + WIFI high-frequency reporting",
+            "value": "3"
+          }
+        ],
+        "code": "high_frequency_reporting",
+        "dataType": "ENUM",
+        "name": "High-frequency reporting",
+        "subType": "RW",
+        "id": 100,
+        "sort": 21,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "ENUM",
+            "name": "30Minute",
+            "value": "0"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "2Hour",
+            "value": "1"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "6Hour",
+            "value": "2"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "24Hour",
+            "value": "3"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "7Day",
+            "value": "4"
+          }
+        ],
+        "code": "device_standy_times_as",
+        "dataType": "ENUM",
+        "name": "Equipment standby time",
+        "subType": "RW",
+        "id": 90,
+        "sort": 22,
+        "type": "PROPERTY",
+        "desc": ""
+      },
+      {
+        "specs": [
+          {
+            "dataType": "ENUM",
+            "name": "25%",
+            "value": "0"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "50%",
+            "value": "1"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "75%",
+            "value": "2"
+          },
+          {
+            "dataType": "ENUM",
+            "name": "100%",
+            "value": "3"
+          }
+        ],
+        "code": "ac_charging_power_ios",
+        "dataType": "ENUM",
+        "name": "AC Charging Power",
+        "subType": "RW",
+        "id": 89,
+        "sort": 23,
+        "type": "PROPERTY",
+        "desc": ""
+      }
+    ],
+    "events": [
+      {
+        "outputData": [
+          {
+            "specs": [
+              {
+                "dataType": "ENUM",
+                "name": "Battery pack low temperature",
+                "value": "0"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Battery pack overheated",
+                "value": "1"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Battery pack overvoltage",
+                "value": "2"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Battery pack undervoltage",
+                "value": "3"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Battery pack short circuit",
+                "value": "4"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Battery pack charging overcurrent",
+                "value": "5"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Battery pack discharge overcurrent",
+                "value": "6"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Charging board input overvoltage",
+                "value": "7"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Charging board input overcurrent",
+                "value": "8"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Charging board output overvoltage",
+                "value": "9"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Charging board output overcurrent",
+                "value": "10"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Charging board output short circuit",
+                "value": "11"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Charging board input undervoltage",
+                "value": "12"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Charging board overheated",
+                "value": "13"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "DC output short circuit",
+                "value": "14"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "DC output overvoltage",
+                "value": "15"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "DC output overcurrent",
+                "value": "16"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "DC output over temperature",
+                "value": "17"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Abnormal mains voltage",
+                "value": "18"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Mains frequency abnormality",
+                "value": "19"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Mains input overload",
+                "value": "20"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Inverter output overload",
+                "value": "21"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Inverter output short circuit",
+                "value": "22"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Inverter over temperature",
+                "value": "23"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Fan failure",
+                "value": "24"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "5521 charging over temperature",
+                "value": "25"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "5521 charging output overvoltage",
+                "value": "26"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "5521 charging output overcurrent",
+                "value": "27"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "5521 Charging input overvoltage",
+                "value": "28"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "5521 charging input overcurrent",
+                "value": "29"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 0 low temperature",
+                "value": "30"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 0 over temperature",
+                "value": "31"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 0 overvoltage",
+                "value": "32"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 0 undervoltage",
+                "value": "33"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 0 short circuit",
+                "value": "34"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 0 charging overcurrent",
+                "value": "35"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 0 discharge overcurrent",
+                "value": "36"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power-up pack 1 low temperature",
+                "value": "37"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 1 is overheated",
+                "value": "38"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 1 overvoltage",
+                "value": "39"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 1 undervoltage",
+                "value": "40"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 1 short circuit",
+                "value": "41"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 1 charging overcurrent",
+                "value": "42"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 1 discharge overcurrent",
+                "value": "43"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power-up Pack 2 Low Temperature",
+                "value": "44"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 2 is overheated",
+                "value": "45"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 2 overvoltage",
+                "value": "46"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 2 undervoltage",
+                "value": "47"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 2 short circuit",
+                "value": "48"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 2 charging overcurrent",
+                "value": "49"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 2 discharge overcurrent",
+                "value": "50"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power-up pack 3 low temperature",
+                "value": "51"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 3 is overheated",
+                "value": "52"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 3 overvoltage",
+                "value": "53"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 3 undervoltage",
+                "value": "54"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 3 short circuit",
+                "value": "55"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 3 charging overcurrent",
+                "value": "56"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 3 discharge overcurrent",
+                "value": "57"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power-up Pack 4 Low Temperature",
+                "value": "58"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 4 is overheated",
+                "value": "59"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 4 overvoltage",
+                "value": "60"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 4 undervoltage",
+                "value": "61"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 4 short circuit",
+                "value": "62"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 4 charging overcurrent",
+                "value": "63"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 4 discharge overcurrent",
+                "value": "64"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power-up pack 5 low temperature",
+                "value": "65"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 5 is overheated",
+                "value": "66"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 5 overvoltage",
+                "value": "67"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 5 undervoltage",
+                "value": "68"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 5 short circuit",
+                "value": "69"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 5 charging overcurrent",
+                "value": "70"
+              },
+              {
+                "dataType": "ENUM",
+                "name": "Power pack 5 discharge overcurrent",
+                "value": "71"
+              }
+            ],
+            "code": "FAULT_ALARM_ENUM",
+            "dataType": "ENUM",
+            "name": "Fault alarm enumeration",
+            "id": 67
+          }
+        ],
+        "code": "FAULT_ALARM",
+        "name": "Fault alarm",
+        "subType": "WARN",
+        "id": 66,
+        "sort": 18,
+        "type": "EVENT",
+        "desc": ""
+      }
+    ]
+  },
+  "extMsg": null
+}
