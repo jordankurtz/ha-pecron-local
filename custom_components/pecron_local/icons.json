@@ -1,0 +1,139 @@
+{
+  "entity": {
+    "sensor": {
+      "host_battery": {
+        "default": "mdi:battery-unknown",
+        "range": {
+          "0": "mdi:battery-outline",
+          "10": "mdi:battery-10",
+          "20": "mdi:battery-20",
+          "30": "mdi:battery-30",
+          "40": "mdi:battery-40",
+          "50": "mdi:battery-50",
+          "60": "mdi:battery-60",
+          "70": "mdi:battery-70",
+          "80": "mdi:battery-80",
+          "90": "mdi:battery-90",
+          "100": "mdi:battery"
+        }
+      },
+      "total_input_power": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "total_output_power": {
+        "default": "mdi:transmission-tower-export"
+      },
+      "ac_input_power": {
+        "default": "mdi:power-plug"
+      },
+      "ac_output_power": {
+        "default": "mdi:power-socket-au"
+      },
+      "dc_input_power": {
+        "default": "mdi:solar-power"
+      },
+      "dc_output_power": {
+        "default": "mdi:usb"
+      },
+      "power": {
+        "default": "mdi:battery-charging-medium"
+      },
+      "wasted_power": {
+        "default": "mdi:fire"
+      },
+      "charge_efficiency": {
+        "default": "mdi:battery-arrow-up-outline"
+      },
+      "discharge_efficiency": {
+        "default": "mdi:battery-arrow-down-outline"
+      },
+      "ac_charge_efficiency": {
+        "default": "mdi:battery-arrow-up-outline"
+      },
+      "dc_charge_efficiency": {
+        "default": "mdi:solar-power-variant"
+      },
+      "ac_discharge_efficiency": {
+        "default": "mdi:battery-arrow-down-outline"
+      },
+      "dc_discharge_efficiency": {
+        "default": "mdi:battery-arrow-down-outline"
+      },
+      "inverter_efficiency": {
+        "default": "mdi:alpha-i-circle-outline"
+      },
+      "dc_converter_efficiency": {
+        "default": "mdi:swap-horizontal"
+      },
+      "device_status": {
+        "default": "mdi:information-outline",
+        "state": {
+          "charging": "mdi:battery-charging",
+          "ac_discharge": "mdi:power-plug",
+          "dc_discharge": "mdi:usb",
+          "shut_down": "mdi:power",
+          "standby": "mdi:sleep",
+          "protection": "mdi:battery-lock"
+        }
+      },
+      "link_quality": {
+        "default": "mdi:link-variant"
+      },
+      "pack_status": {
+        "default": "mdi:battery-sync",
+        "state": {
+          "no_charge": "mdi:battery-remove-outline",
+          "cascade_charging": "mdi:battery-charging",
+          "balance_no_charge": "mdi:scale-balance",
+          "balanced_charging": "mdi:battery-sync",
+          "no_connection": "mdi:battery-off"
+        }
+      }
+    },
+    "binary_sensor": {
+      "ups_mode": {
+        "default": "mdi:power-plug-battery"
+      },
+      "expansion_pack": {
+        "default": "mdi:battery-unknown"
+      }
+    },
+    "switch": {
+      "ac_output": {
+        "default": "mdi:power-socket-au"
+      },
+      "dc_output": {
+        "default": "mdi:usb-port"
+      },
+      "touch_panel_lock": {
+        "default": "mdi:gesture-tap-button"
+      },
+      "auto_screen_light": {
+        "default": "mdi:brightness-auto"
+      },
+      "eco_mode": {
+        "default": "mdi:leaf"
+      }
+    },
+    "select": {
+      "ac_charging_power": {
+        "default": "mdi:battery-charging"
+      },
+      "screen_brightness": {
+        "default": "mdi:brightness-percent"
+      },
+      "standby_timeout": {
+        "default": "mdi:timer-outline"
+      },
+      "ac_output_voltage": {
+        "default": "mdi:sine-wave"
+      },
+      "ac_output_frequency": {
+        "default": "mdi:sine-wave"
+      },
+      "auto_off_timer": {
+        "default": "mdi:timer-off-outline"
+      }
+    }
+  }
+}

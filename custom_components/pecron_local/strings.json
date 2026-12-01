@@ -1,64 +1,389 @@
 {
   "config": {
+    "flow_title": "Pecron {name}",
     "step": {
       "user": {
-        "title": "Pecron Local — Add Device",
-        "description": "Select a discovered device or add one manually.",
+        "title": "Add a Pecron device",
+        "description": "Select a device found by scanning, or add one by IP address or Bluetooth address. Tick the scan box to search your network.",
         "data": {
-          "device": "Device"
+          "device": "Device",
+          "scan": "Scan the local network"
+        },
+        "data_description": {
+          "scan": "Optional: searches your local network on port 6607 (up to 512 addresses) and verifies each responder. Takes a few seconds. Leave unticked to add a device by IP or Bluetooth address instead."
         }
       },
       "manual_host": {
-        "title": "Enter IP Address",
+        "title": "Add device by IP address",
         "data": {
           "host": "Device IP address"
+        },
+        "data_description": {
+          "host": "The device's IP address on your local network (TCP port 6607)."
         }
       },
       "manual_mac": {
-        "title": "Enter Bluetooth MAC Address",
+        "title": "Add device by Bluetooth address",
         "data": {
-          "mac": "Bluetooth MAC address (e.g. AA:BB:CC:DD:EE:FF)"
+          "mac": "Bluetooth address"
+        },
+        "data_description": {
+          "mac": "The device's Bluetooth address, e.g. AA:BB:CC:DD:EE:FF. The device must be advertising (its Bluetooth name starts with QUEC_BLE)."
         }
       },
       "auth_method": {
         "title": "Authentication",
-        "description": "How do you want to provide the device auth key?",
+        "description": "Sign in with your Pecron account to fetch the device auth key automatically, or paste the device's base64 auth key. When reconfiguring, you can keep the current key.",
         "data": {
           "auth_method": "Method"
         }
       },
       "credentials": {
-        "title": "Pecron Account",
+        "title": "Pecron account",
+        "description": "Your Pecron account is used once to fetch the device auth key. The email and password are stored only so you can enable cloud-routed enum settings later under Configure → Options.",
         "data": {
           "email": "Email",
           "password": "Password",
           "region": "Region"
+        },
+        "data_description": {
+          "region": "Region of your Pecron account."
         }
       },
       "manual_key": {
-        "title": "Enter Auth Key",
-        "description": "Paste the base64 auth key from `pecron-monitor --setup` or the ha-pecron integration.",
+        "title": "Auth key",
+        "description": "Paste the base64 auth key and, if you know it, pick the device model so only the controls it supports are shown.",
         "data": {
-          "auth_key": "Auth key (base64)"
+          "auth_key": "Auth key (base64)",
+          "model": "Device model"
+        },
+        "data_description": {
+          "auth_key": "The device's base64 auth key (16 bytes decoded).",
+          "model": "Pick your model to show only the controls it supports, or keep automatic detection."
         }
       },
       "pick_cloud_device": {
-        "title": "Select Device",
-        "description": "Choose which device to configure.",
+        "title": "Select device",
+        "description": "Choose which device to set up.",
         "data": {
           "device_key": "Device"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Pecron device",
+        "description": "Update the connection details. Provide the IP address, the Bluetooth address, or both — at least one is required.",
+        "data": {
+          "host": "Device IP address (Wi-Fi)",
+          "mac": "Bluetooth address"
+        },
+        "data_description": {
+          "host": "Leave empty to remove the Wi-Fi connection.",
+          "mac": "Leave empty to remove the Bluetooth connection."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Pecron device",
+        "description": "The device or the Pecron account rejected the stored credentials. Enter a fresh auth key, or sign in to your Pecron account again.",
+        "data": {
+          "auth_method": "Method"
         }
       }
     },
     "error": {
-      "login_failed": "Login failed — check email and password",
-      "invalid_auth_key": "Auth key must be valid base64",
-      "invalid_mac": "Invalid MAC address format (expected AA:BB:CC:DD:EE:FF)",
-      "no_devices_found": "No devices found on this account"
+      "login_failed": "Login failed — check the email and password",
+      "cloud_timeout": "The Pecron cloud did not answer in time — try again",
+      "invalid_auth_key": "The auth key must be valid base64 encoding of a 16-byte key",
+      "invalid_mac": "Invalid Bluetooth address format (expected AA:BB:CC:DD:EE:FF)",
+      "invalid_host": "Enter a valid IPv4 address",
+      "no_devices_found": "No devices found on this account",
+      "cannot_connect": "Could not connect to the device using {connection} — check the connection details and the auth key",
+      "invalid_connection": "Enter an IP address, a Bluetooth address, or both",
+      "auth_key_fetch_failed": "Could not fetch the device auth key from the cloud"
     },
     "abort": {
       "already_configured": "Device is already configured",
-      "auth_key_fetch_failed": "Could not fetch the device auth key from the cloud"
+      "auth_key_fetch_failed": "Could not fetch the device auth key from the cloud",
+      "cannot_connect": "Could not connect using {connection}",
+      "reconfigure_successful": "Reconfiguration was successful",
+      "reauth_successful": "Reauthentication was successful",
+      "wrong_device": "The Bluetooth address belongs to a different Pecron device"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Connection options",
+        "description": "Adjust how Home Assistant talks to the device.",
+        "data": {
+          "poll_interval": "Poll interval (seconds)",
+          "preferred_transport": "Preferred transport",
+          "keep_alive": "Keep Bluetooth connection alive",
+          "reuse_write_session": "Reuse connection after a write",
+          "efficiency_floor_pct": "Minimum efficiency to report (%)",
+          "external_battery_enabled": "External expansion battery",
+          "external_battery_power_entity": "External battery power entity",
+          "external_battery_soc_entity": "External battery SoC entity",
+          "enum_via_cloud": "Route enum through the cloud connection"
+        },
+        "data_description": {
+          "poll_interval": "How often the device is read. Lower intervals give fresher data but use more of the device's battery while it is on battery power.",
+          "preferred_transport": "The connection that is tried first; the other is the fallback.",
+          "keep_alive": "Enable to keep the Bluetooth connection open between polls for faster polls and continuous device pushes. Off by default: while the connection is held the device cannot advertise (Signal strength goes unknown) and the Bluetooth adapter cannot be used by another device at the same time.",
+          "reuse_write_session": "After a control write, keep the connection open so the following refresh reuses the same session instead of reconnecting.",
+          "efficiency_floor_pct": "Efficiency readings below this percentage are treated as unreliable and hidden (default 80 %, 10–80 % in 10 % steps). Lower it to surface readings polluted by unmeasured loads — e.g. the inverter's idle draw while AC output runs without an AC load.",
+          "external_battery_enabled": "Model a non-Pecron battery hanging on the device's expansion port (direct DC bus). The device's own sensors cannot see it, so its power is folded into the derived battery and efficiency sensors.",
+          "external_battery_power_entity": "Sensor in watts for the external battery: positive = charging the external battery, negative = discharging. Required when the external battery is enabled.",
+          "external_battery_soc_entity": "Optional battery % sensor for the external battery. When set, the Battery sensor shows the average of the device and external SoC.",
+          "enum_via_cloud": "Send select (enum) writes through the Pecron cloud. Local enum writes use the standard type-2 value encoding; if a particular firmware still ignores a setting (for example AC charging power on some E1000-class units), this option relays it through the cloud. Read-backs and switches always stay local."
+        }
+      }
+    },
+    "error": {
+      "external_entity_required": "A power entity is required when the external expansion battery is enabled"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "voltage": {
+        "name": "Voltage"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "signal_strength": {
+        "name": "Signal strength"
+      },
+      "host_battery": {
+        "name": "Host battery"
+      },
+      "battery_temperature": {
+        "name": "Battery temperature"
+      },
+      "charging_plate_temperature": {
+        "name": "Charging plate temperature"
+      },
+      "inverter_temperature": {
+        "name": "Inverter temperature"
+      },
+      "total_input_power": {
+        "name": "Total input power"
+      },
+      "total_output_power": {
+        "name": "Total output power"
+      },
+      "ac_input_power": {
+        "name": "AC input power"
+      },
+      "ac_output_power": {
+        "name": "AC output power"
+      },
+      "dc_input_power": {
+        "name": "DC input power"
+      },
+      "dc_output_power": {
+        "name": "DC output power"
+      },
+      "ac_output_voltage": {
+        "name": "AC output voltage"
+      },
+      "ac_output_frequency": {
+        "name": "AC output frequency"
+      },
+      "ac_power_factor": {
+        "name": "AC power factor"
+      },
+      "time_to_empty": {
+        "name": "Time to empty"
+      },
+      "time_to_full": {
+        "name": "Time to full"
+      },
+      "device_status": {
+        "name": "Device status",
+        "state": {
+          "shut_down": "Shut down",
+          "charging": "Charging",
+          "dc_discharge": "DC discharge",
+          "ac_discharge": "AC discharge",
+          "standby": "Standby",
+          "protection": "Protection"
+        }
+      },
+      "power": {
+        "name": "Power"
+      },
+      "wasted_power": {
+        "name": "Wasted power"
+      },
+      "charge_efficiency": {
+        "name": "Charge efficiency"
+      },
+      "discharge_efficiency": {
+        "name": "Discharge efficiency"
+      },
+      "ac_charge_efficiency": {
+        "name": "AC charge efficiency"
+      },
+      "dc_charge_efficiency": {
+        "name": "DC charge efficiency"
+      },
+      "ac_discharge_efficiency": {
+        "name": "AC discharge efficiency"
+      },
+      "dc_discharge_efficiency": {
+        "name": "DC discharge efficiency"
+      },
+      "inverter_efficiency": {
+        "name": "Inverter efficiency"
+      },
+      "dc_converter_efficiency": {
+        "name": "DC-DC converter efficiency"
+      },
+      "link_quality": {
+        "name": "Link quality"
+      },
+      "pack_battery": {
+        "name": "Pack battery"
+      },
+      "pack_voltage": {
+        "name": "Pack voltage"
+      },
+      "pack_current": {
+        "name": "Pack current"
+      },
+      "pack_status": {
+        "name": "Pack status",
+        "state": {
+          "no_charge": "No charge",
+          "cascade_charging": "Cascade charging",
+          "balance_no_charge": "Balance no charge",
+          "balanced_charging": "Balanced charging",
+          "no_connection": "No connection"
+        }
+      },
+      "pack_temperature": {
+        "name": "Pack temperature"
+      }
+    },
+    "binary_sensor": {
+      "ups_mode": {
+        "name": "UPS mode"
+      },
+      "expansion_pack": {
+        "name": "Expansion pack"
+      }
+    },
+    "switch": {
+      "ac_output": {
+        "name": "AC output"
+      },
+      "dc_output": {
+        "name": "DC output"
+      },
+      "touch_panel_lock": {
+        "name": "Touch panel lock"
+      },
+      "auto_screen_light": {
+        "name": "Auto screen light"
+      },
+      "eco_mode": {
+        "name": "Eco mode"
+      }
+    },
+    "select": {
+      "ac_charging_power": {
+        "name": "AC charging power"
+      },
+      "screen_brightness": {
+        "name": "Screen brightness"
+      },
+      "standby_timeout": {
+        "name": "Standby timeout",
+        "state": {
+          "30m": "30 minutes",
+          "2h": "2 hours",
+          "6h": "6 hours",
+          "24h": "24 hours",
+          "48h": "48 hours",
+          "7d": "7 days",
+          "14d": "14 days",
+          "always_on": "Always on"
+        }
+      },
+      "ac_output_voltage": {
+        "name": "AC output voltage"
+      },
+      "ac_output_frequency": {
+        "name": "AC output frequency"
+      },
+      "auto_off_timer": {
+        "name": "Auto-off timer",
+        "state": {
+          "off": "Off",
+          "1h": "1 hour",
+          "2h": "2 hours",
+          "3h": "3 hours",
+          "4h": "4 hours"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_transport": {
+      "message": "No connection to the device — it is unreachable right now."
+    },
+    "write_failed": {
+      "message": "The device did not confirm the command; its state will be re-read on the next update."
+    },
+    "invalid_option": {
+      "message": "Unknown option."
+    },
+    "cloud_write_failed": {
+      "message": "The cloud connection rejected or dropped the command. Check the stored Pecron account credentials (Reconfigure → Sign in with Pecron account) and try again."
+    },
+    "stored_auth_key_invalid": {
+      "message": "The stored auth key is missing or malformed. Reconfigure the integration or sign in with the Pecron account again."
+    }
+  },
+  "selector": {
+    "preferred_transport": {
+      "options": {
+        "ble": "Bluetooth",
+        "tcp": "Wi-Fi (local TCP)"
+      }
+    },
+    "auth_method": {
+      "options": {
+        "keep": "Keep the current auth key",
+        "credentials": "Sign in with Pecron account",
+        "manual": "Enter auth key manually"
+      }
+    },
+    "device": {
+      "options": {
+        "manual_ip": "Enter an IP address manually",
+        "manual_mac": "Enter a Bluetooth address manually"
+      }
+    },
+    "model": {
+      "options": {
+        "auto": "Detect automatically from the device",
+        "p11vxg": "Pecron E1000LFP",
+        "F3000LFP": "Pecron F3000LFP",
+        "E1500LFP": "Pecron E1500LFP",
+        "E3800LFP": "Pecron E3800LFP",
+        "E3600LFP": "Pecron E3600LFP",
+        "E3000": "Pecron E3000",
+        "E2000": "Pecron E2000",
+        "E300": "Pecron E300",
+        "WB12200": "Pecron WB12200"
+      }
     }
   }
 }
